@@ -17,6 +17,7 @@ __pycache__/
 htmlcov/
 
 storage/
+data/
 *.sqlite
 *.sqlite3
 *.db
