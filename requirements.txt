@@ -1,0 +1,24 @@
+# Web 层
+fastapi==0.111.0 # 提供 Web API 框架， 定义 /ask 接口，让 Java/前端能调用
+uvicorn[standard]==0.30.1 # ASGI 服务器，运行 FastAPI， 启动服务 uvicorn app.main:app
+
+# LangChain & OpenAI
+langchain==0.2.12
+langchain-openai==0.1.17
+tiktoken==0.7.0 # OpenAI 的分词工具，在切分文本、控制 token 长度时用
+
+# 向量数据库
+chromadb==0.5.5 # 轻量级本地向量数据库，存储文档的 embedding，用来做语义检索
+
+# 文档加载与解析
+pypdf==4.3.1 # PDF 文档解析库，读取 PDF 文件并分成文本
+unstructured==0.14.7 # 通用文档解析库（支持 txt、html、docx、pptx 等），把复杂文档（带表格/段落）转换成纯文本
+beautifulsoup4==4.12.3 # HTML/XML 解析库，清理网页文本（删除标签、提取正文）
+
+# 配置/环境变量
+python-dotenv==1.0.1 # 从 .env 文件加载环境变量，读取 OPENAI_API_KEY、CHROMA_DIR 等配置
+pydantic==2.8.2 # 数据模型验证（FastAPI 默认用它），定义请求/响应的 schema，比如 AskRequest
+pydantic-settings==2.10.1
+
+# RAG 评测（可选）
+ragas==0.1.9 # 专门用于 RAG 系统的评测（答案相关性、引用是否正确），离线评估 RAG 的效果

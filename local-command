@@ -1,0 +1,26 @@
+# .venv 主要是为了在你本机开发时：
+# 隔离 Python 依赖；
+# 避免污染系统环境；
+# 方便 pip install 管理。
+
+
+
+# 为项目设置 Python 版本
+pyenv local 3.11.9
+
+# 创建虚拟环境 & 安装依赖
+python -m venv .venv
+# 激活虚拟环境，激活后，你会看到命令行变成这样：(.venv) lupan@Mac AskMama-RAG %
+source .venv/bin/activate # Windows: .venv\Scripts\activate
+
+pip install -r requirements.txt
+
+
+
+# 以后每次重启电脑或打开项目，只要执行，因为 .venv 已经创建好了
+cd ~/AskMama-RAG
+source .venv/bin/activate
+
+# 然后就可以直接
+python -m app.ingest
+uvicorn app.main:app --reload --port 8000
